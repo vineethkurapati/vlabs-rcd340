@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1015" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>VW RCD 340 / 340 Plus — Mobile &amp; Web Remote</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-backlight="red">
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="vw-badge" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M10 11.5L16.2 26.5L20 18.2L23.8 26.5L30 11.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M13.5 11.5L20 26.5L26.5 11.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>RCD 340 Remote</h1>
+          <p id="modelSubtitle">MIB PQ · App-Connect (CarPlay / Android Auto)</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="segmented" role="group" aria-label="Layout mode">
+          <button type="button" class="seg-btn" data-layout="remote" aria-pressed="false" title="Mobile-friendly large button remote">Remote</button>
+          <button type="button" class="seg-btn active" data-layout="full" aria-pressed="true" title="Quick Remote + Full Head Unit Faceplate">Full Unit</button>
+        </div>
+
+        <div class="segmented" role="group" aria-label="Head unit model">
+          <button type="button" class="seg-btn" data-model="rcd340" aria-pressed="false">RCD 340</button>
+          <button type="button" class="seg-btn active" data-model="rcd340_plus" aria-pressed="true">RCD 340 Plus</button>
+        </div>
+
+        <button type="button" class="icon-chip" id="backlightToggle" title="Toggle LED backlight (VW Red / Ice White)">
+          <span class="led-dot" aria-hidden="true"></span>
+          <span id="backlightLabel">VW Red</span>
+        </button>
+
+        <button type="button" class="icon-chip" id="soundClickToggle" title="Toggle tactile button sound" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+          <span class="hide-xs">Click FX</span>
+        </button>
+
+        <button type="button" class="icon-chip" id="openGuideBtn" title="Connection settings & hardware guide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span class="hide-xs">Bridge</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Prominent Visual Connection Buttons -->
+    <section class="connect-panel" aria-label="Stereo connection methods">
+      <div class="connect-buttons">
+        <!-- Bluetooth Button -->
+        <div class="conn-card" data-conn="bt">
+          <button type="button" class="conn-btn" id="btnConnectBt" aria-pressed="false">
+            <span class="conn-icon conn-icon-bt" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"/>
+              </svg>
+            </span>
+            <span class="conn-meta">
+              <span class="conn-title">Bluetooth</span>
+              <span class="conn-sub" id="btStatusText">BLE Bridge · Tap to connect</span>
+            </span>
+            <span class="conn-pill" id="btStatusPill">
+              <span class="status-dot"></span>
+              <span>Off</span>
+            </span>
+          </button>
+          <button type="button" class="conn-cfg" data-config-tab="bt" title="Bluetooth BLE settings" aria-label="Bluetooth settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="2.2"/>
+              <path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Wi-Fi Button -->
+        <div class="conn-card" data-conn="wifi">
+          <button type="button" class="conn-btn" id="btnConnectWifi" aria-pressed="false">
+            <span class="conn-icon conn-icon-wifi" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                <line x1="12" y1="20" x2="12.01" y2="20"/>
+              </svg>
+            </span>
+            <span class="conn-meta">
+              <span class="conn-title">Wi-Fi</span>
+              <span class="conn-sub" id="wifiStatusText">WS 192.168.4.1:81 · Tap to connect</span>
+            </span>
+            <span class="conn-pill" id="wifiStatusPill">
+              <span class="status-dot"></span>
+              <span>Off</span>
+            </span>
+          </button>
+          <button type="button" class="conn-cfg" data-config-tab="wifi" title="Wi-Fi WebSocket / HTTP settings" aria-label="Wi-Fi settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="2.2"/>
+              <path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- USB Cable Button -->
+        <div class="conn-card" data-conn="usb">
+          <button type="button" class="conn-btn" id="btnConnectUsb" aria-pressed="false">
+            <span class="conn-icon conn-icon-usb" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="10" cy="7" r="1.8"/>
+                <circle cx="18" cy="10" r="1.8"/>
+                <path d="M12 21V5"/>
+                <path d="M9 4l3-2 3 2"/>
+                <path d="M12 15l-4-3V8"/>
+                <path d="M12 17l5-3v-2.2"/>
+                <circle cx="12" cy="20" r="1.6"/>
+              </svg>
+            </span>
+            <span class="conn-meta">
+              <span class="conn-title">USB Cable</span>
+              <span class="conn-sub" id="usbStatusText">Serial 115200 · Tap to connect</span>
+            </span>
+            <span class="conn-pill" id="usbStatusPill">
+              <span class="status-dot"></span>
+              <span>Off</span>
+            </span>
+          </button>
+          <button type="button" class="conn-cfg" data-config-tab="usb" title="USB Serial / WebUSB settings" aria-label="USB settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="2.2"/>
+              <path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mode-banner" id="modeBanner">
+        <span class="mode-indicator sim" id="modeIndicator">
+          <span class="pulse-dot"></span>
+          <span id="modeText">SIMULATOR MODE — All buttons active locally</span>
+        </span>
+        <div class="mode-banner-right">
+          <button type="button" class="mini-btn" id="mobileAccessBtn" title="Open on mobile phone or copy URL">Mobile Access</button>
+          <span class="part-number" id="partNumberLabel">6RD 035 187B</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Priority Replacement Remote Deck (for Broken Stereo Buttons) -->
+    <section class="quick-remote" id="quickRemoteSection" aria-label="Broken stereo button replacements">
+      <div class="qr-head">
+        <div class="qr-title-wrap">
+          <h2 class="qr-title">Quick Stereo Controls</h2>
+          <p class="qr-sub">One-tap replacements for broken keys &amp; touch areas. Priority buttons stay pinned at the top.</p>
+        </div>
+        <div class="qr-head-actions">
+          <span class="last-cmd-pill" id="lastCmdPill" title="Last command dispatched">Ready</span>
+          <button type="button" class="mini-btn" id="editBrokenBtn" aria-pressed="false" title="Choose which buttons are broken on your stereo">Mark Broken</button>
+        </div>
+      </div>
+
+      <!-- Priority Row: user's broken buttons (default: USB, CarPlay, Settings) -->
+      <div class="qr-priority-grid" id="qrPriorityGrid"></div>
+
+      <!-- Secondary Sources & Mode Shortcuts -->
+      <div class="qr-secondary-grid" id="qrSecondaryGrid"></div>
+
+      <!-- Large Mobile-Friendly Media, Volume & Menu Navigation Pad (full control in Remote mode) -->
+      <div class="qr-controls-row" id="qrControlsRow">
+        <div class="qr-pad-card">
+          <span class="qr-pad-label">AUDIO &amp; POWER</span>
+          <div class="qr-vol-grid">
+            <button type="button" class="qr-ctrl-btn" data-qact="vol-down" aria-label="Volume down">VOL −</button>
+            <span class="qr-vol-readout" id="qrVolReadout">14</span>
+            <button type="button" class="qr-ctrl-btn" data-qact="vol-up" aria-label="Volume up">VOL +</button>
+            <button type="button" class="qr-ctrl-btn" data-qact="mute" id="qrMuteBtn">MUTE</button>
+            <button type="button" class="qr-ctrl-btn qr-ctrl-power" data-qact="power" id="qrPowerBtn">PWR</button>
+            <button type="button" class="qr-ctrl-btn" data-qact="usb-macro" title="Send MEDIA → USB fallback sequence">MEDIA→USB</button>
+          </div>
+        </div>
+
+        <div class="qr-pad-card">
+          <span class="qr-pad-label">PLAYBACK &amp; MENU NAV</span>
+          <div class="qr-nav-grid">
+            <button type="button" class="qr-ctrl-btn" data-qact="back" title="Back / Exit">BACK</button>
+            <button type="button" class="qr-ctrl-btn" data-qact="menu-up" title="Menu Up">▲</button>
+            <button type="button" class="qr-ctrl-btn" data-qact="home" title="Home / App Menu">HOME</button>
+            <button type="button" class="qr-ctrl-btn" data-qact="prev" title="Previous / Seek Down">◄◄</button>
+            <button type="button" class="qr-ctrl-btn qr-ctrl-ok" data-qact="ok" title="OK / Confirm">OK</button>
+            <button type="button" class="qr-ctrl-btn" data-qact="next" title="Next / Seek Up">►►</button>
+            <button type="button" class="qr-ctrl-btn" data-qact="play-pause" id="qrPlayBtn" title="Play / Pause">►❚❚</button>
+            <button type="button" class="qr-ctrl-btn" data-qact="menu-down" title="Menu Down">▼</button>
+            <button type="button" class="qr-ctrl-btn" data-qact="voice" title="Voice / Siri / Assistant">VOICE</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="qr-edit-hint" id="qrEditHint" hidden>
+        Tap any button above to toggle it between <strong>Broken (Pinned Priority)</strong> and <strong>Normal</strong>. Tap <strong>Done</strong> when finished.
+      </div>
+    </section>
+
+    <!-- VW RCD 340 / RCD 340 Plus Head Unit Faceplate -->
+    <main class="headunit-wrapper" id="headunitWrapper">
+      <div class="headunit" id="headunit" data-power="on">
+        <div class="bezel-screw tl" aria-hidden="true"></div>
+        <div class="bezel-screw tr" aria-hidden="true"></div>
+        <div class="bezel-screw bl" aria-hidden="true"></div>
+        <div class="bezel-screw br" aria-hidden="true"></div>
+
+        <!-- Left Hardware Column -->
+        <aside class="hw-col hw-col-left" aria-label="Primary mode buttons and volume control">
+          <div class="hard-btn-stack" id="leftBtnStack">
+            <!-- Populated dynamically by model config -->
+          </div>
+
+          <div class="knob-unit">
+            <div class="knob-outer" id="volKnob" role="slider" tabindex="0"
+                 aria-label="Volume knob. Scroll, drag vertically, or press center for power."
+                 aria-valuemin="0" aria-valuemax="30" aria-valuenow="14">
+              <div class="knob-dial" id="volDial">
+                <span class="knob-tick"></span>
+              </div>
+              <button type="button" class="knob-center" id="powerBtn" title="Power On / Off" aria-label="Power On or Off">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
+                  <line x1="12" y1="2" x2="12" y2="12"/>
+                </svg>
+              </button>
+            </div>
+            <div class="knob-label-row">
+              <button type="button" class="knob-step" id="volDownBtn" aria-label="Volume down">−</button>
+              <span class="knob-caption">VOL</span>
+              <button type="button" class="knob-step" id="volUpBtn" aria-label="Volume up">+</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Center 6.5" TFT Touchscreen -->
+        <section class="screen-frame" aria-label="RCD 340 touchscreen display">
+          <div class="screen" id="screen">
+            <!-- Brightness dimmer overlay -->
+            <div class="screen-dimmer" id="screenDimmer"></div>
+
+            <!-- Status Bar -->
+            <div class="screen-statusbar">
+              <div class="sb-left">
+                <span class="sb-model" id="screenModelTag">RCD 340+</span>
+                <span class="sb-badge" id="sbConnBadge">SIM</span>
+              </div>
+              <div class="sb-center">
+                <span class="sb-time" id="screenClock">10:34</span>
+              </div>
+              <div class="sb-right">
+                <span class="sb-icon" id="sbMute" hidden title="Muted">MUTE</span>
+                <span class="sb-icon" id="sbBt" title="Bluetooth">BT</span>
+                <span class="sb-icon" id="sbWifi" title="Wi-Fi">WiFi</span>
+                <span class="sb-icon" id="sbUsb" title="USB">USB</span>
+                <span class="sb-temp">24°C</span>
+              </div>
+            </div>
+
+            <!-- Dynamic Screen View Container -->
+            <div class="screen-body" id="screenBody"></div>
+
+            <!-- Transient Volume / Action OSD Overlay -->
+            <div class="osd-overlay" id="osdOverlay" aria-live="polite">
+              <span class="osd-label" id="osdLabel">VOL</span>
+              <div class="osd-bar">
+                <div class="osd-fill" id="osdFill"></div>
+              </div>
+              <span class="osd-val" id="osdVal">14</span>
+            </div>
+
+            <!-- Standby / Powered Off Overlay -->
+            <div class="standby-overlay" id="standbyOverlay" hidden>
+              <div class="standby-clock" id="standbyClock">10:34</div>
+              <div class="standby-date" id="standbyDate">Volkswagen Infotainment</div>
+              <button type="button" class="standby-wake" id="standbyWakeBtn">Press Power to Turn On</button>
+            </div>
+          </div>
+
+          <!-- Bottom Hardware Strip -->
+          <div class="bottom-hw-strip" aria-label="Head unit ports">
+            <span class="hw-port" title="Built-in Microphone">
+              <span class="mic-hole"></span>
+              <span>MIC</span>
+            </span>
+            <button type="button" class="hw-port hw-port-btn" id="portSd" data-media-src="SD" title="Select SD Card media">
+              <span class="sd-slot"></span>
+              <span>SD</span>
+            </button>
+            <button type="button" class="hw-port hw-port-btn" id="portAux" data-media-src="AUX" title="Select AUX 3.5mm input">
+              <span class="aux-jack"></span>
+              <span>AUX</span>
+            </button>
+            <button type="button" class="hw-port hw-port-btn" id="portUsb" data-media-src="USB" title="Select USB media / App-Connect">
+              <span class="usb-slot"></span>
+              <span>USB</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Right Hardware Column -->
+        <aside class="hw-col hw-col-right" aria-label="Menu buttons and tuning knob">
+          <div class="hard-btn-stack" id="rightBtnStack">
+            <!-- Populated dynamically by model config -->
+          </div>
+
+          <div class="knob-unit">
+            <div class="knob-outer" id="tuneKnob" role="slider" tabindex="0"
+                 aria-label="Tune and select knob. Scroll, drag vertically, or press center for OK/Scan."
+                 aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
+              <div class="knob-dial" id="tuneDial">
+                <span class="knob-tick"></span>
+              </div>
+              <button type="button" class="knob-center" id="okBtn" title="OK / Scan" aria-label="OK or Scan">
+                <span class="ok-text">OK</span>
+              </button>
+            </div>
+            <div class="knob-label-row">
+              <button type="button" class="knob-step" id="tunePrevBtn" aria-label="Tune down or previous">◄</button>
+              <span class="knob-caption">TUNE</span>
+              <button type="button" class="knob-step" id="tuneNextBtn" aria-label="Tune up or next">►</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Steering Wheel Quick Remote Bar (MFSW) -->
+      <div class="mfsw-bar" aria-label="Steering wheel remote controls">
+        <span class="mfsw-label">MFSW</span>
+        <button type="button" class="mfsw-btn" data-action="vol-down" title="Volume Down (Arrow Down)">
+          <span>VOL −</span>
+        </button>
+        <button type="button" class="mfsw-btn" data-action="vol-up" title="Volume Up (Arrow Up)">
+          <span>VOL +</span>
+        </button>
+        <button type="button" class="mfsw-btn" data-action="mute" id="mfswMuteBtn" title="Mute (M)">
+          <span>MUTE</span>
+        </button>
+        <button type="button" class="mfsw-btn" data-action="prev" title="Previous / Seek Down (Arrow Left)">
+          <span>◄◄</span>
+        </button>
+        <button type="button" class="mfsw-btn mfsw-primary" data-action="play-pause" id="mfswPlayBtn" title="Play / Pause (Space)">
+          <span>►❚❚</span>
+        </button>
+        <button type="button" class="mfsw-btn" data-action="next" title="Next / Seek Up (Arrow Right)">
+          <span>►►</span>
+        </button>
+        <button type="button" class="mfsw-btn" data-action="voice" title="Voice Assistant">
+          <span>VOICE</span>
+        </button>
+        <button type="button" class="mfsw-btn" data-action="mode" title="Cycle Mode">
+          <span>MODE</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Collapsible Protocol Console & Compatibility Info -->
+    <section class="console-section">
+      <div class="console-header">
+        <button type="button" class="console-toggle" id="consoleToggle" aria-expanded="false" aria-controls="consoleBody">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chev" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+          <span>Command Log &amp; CAN Bridge Diagnostics</span>
+          <span class="log-count" id="logCount">0</span>
+        </button>
+        <div class="console-actions">
+          <button type="button" class="mini-btn" id="copyLogBtn">Copy</button>
+          <button type="button" class="mini-btn" id="clearLogBtn">Clear</button>
+        </div>
+      </div>
+
+      <div class="console-body" id="consoleBody" hidden>
+        <div class="cap-row" id="capRow"></div>
+        <div class="log-list" id="logList" role="log" aria-live="polite"></div>
+        <div class="hw-note">
+          <strong>Hardware note:</strong> Stock <strong>VW RCD 340 / RCD 340 Plus</strong> head units do not expose built-in Wi-Fi, Web Bluetooth BLE control, or a documented USB remote API directly to web browsers. Pair your phone via standard Classic Bluetooth for audio, or connect this web app to an optional <strong>ESP32 / Arduino CAN-bus bridge</strong> (via BLE, Wi-Fi WebSocket/HTTP, or USB Serial) using the JSON command format logged above.
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span>Keyboard: <kbd>Space</kbd> Play/Pause · <kbd>↑</kbd>/<kbd>↓</kbd> Vol · <kbd>←</kbd>/<kbd>→</kbd> Seek · <kbd>M</kbd> Mute · <kbd>P</kbd> Power · <kbd>1–6</kbd> Presets</span>
+    </footer>
+  </div>
+
+  <!-- Bridge Settings & Guide Modal -->
+  <div class="modal-backdrop" id="bridgeModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="modalTitle">Connection &amp; Bridge Settings</h2>
+          <p>Configure Bluetooth BLE, Wi-Fi, or USB Serial/WebUSB bridge endpoints.</p>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab active" data-tab="wifi" role="tab">Wi-Fi</button>
+        <button type="button" class="modal-tab" data-tab="bt" role="tab">Bluetooth</button>
+        <button type="button" class="modal-tab" data-tab="usb" role="tab">USB Cable</button>
+        <button type="button" class="modal-tab" data-tab="mobile" role="tab">Mobile App</button>
+        <button type="button" class="modal-tab" data-tab="guide" role="tab">Hardware Guide</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Wi-Fi Settings -->
+        <div class="tab-pane active" data-pane="wifi">
+          <div class="field-group">
+            <label for="wifiModeSelect">Wi-Fi Protocol</label>
+            <select id="wifiModeSelect">
+              <option value="ws">WebSocket (ESP32 / Node bridge)</option>
+              <option value="http">HTTP POST JSON endpoint</option>
+            </select>
+          </div>
+          <div class="field-group" id="wifiWsField">
+            <label for="wifiUrlInput">WebSocket URL</label>
+            <input type="text" id="wifiUrlInput" placeholder="ws://192.168.4.1:81" />
+            <small>Typical ESP32 Access Point address is <code>ws://192.168.4.1:81</code>.</small>
+          </div>
+          <div class="field-group" id="wifiHttpField" hidden>
+            <label for="wifiHttpInput">HTTP Command URL</label>
+            <input type="text" id="wifiHttpInput" placeholder="http://192.168.4.1/api/cmd" />
+            <small>Receives <code>POST</code> JSON payloads (CORS must be enabled on the bridge).</small>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="wifiAutoReconnectInput" />
+            <span>Auto-reconnect WebSocket if car hotspot drops</span>
+          </label>
+          <div class="modal-btn-row">
+            <button type="button" class="btn-secondary" id="modalPingBtn">Test Ping</button>
+            <button type="button" class="btn-secondary" data-save-bridge>Save</button>
+            <button type="button" class="btn-primary" id="modalConnectWifi">Save &amp; Connect Wi-Fi</button>
+          </div>
+        </div>
+
+        <!-- Bluetooth Settings -->
+        <div class="tab-pane" data-pane="bt">
+          <p class="pane-intro">Uses <strong>Web Bluetooth (BLE GATT)</strong>. Auto-tries Nordic UART (ESP32), HM-10 (<code>0xFFE0</code>), Generic (<code>0xFFF0</code>), and Microchip UART — or pick/enter a custom profile below.</p>
+          <div class="field-group">
+            <label for="btProfilePreset">BLE Bridge Profile Preset</label>
+            <select id="btProfilePreset">
+              <option value="custom">Keep Custom / Current</option>
+              <option value="nordic">Nordic UART (ESP32 / nRF52 — 6e400001...)</option>
+              <option value="hm10">HM-10 / JDY-08 / CC2541 (0xFFE0)</option>
+              <option value="fff0">Generic Serial Module (0xFFF0)</option>
+              <option value="microchip">Microchip Transparent UART (49535343...)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="btServiceInput">GATT Service UUID</label>
+            <input type="text" id="btServiceInput" />
+          </div>
+          <div class="field-group">
+            <label for="btTxInput">TX Characteristic UUID (Write)</label>
+            <input type="text" id="btTxInput" />
+          </div>
+          <div class="field-group">
+            <label for="btRxInput">RX Characteristic UUID (Notify, optional)</label>
+            <input type="text" id="btRxInput" />
+          </div>
+          <div class="modal-btn-row">
+            <button type="button" class="btn-secondary" data-save-bridge>Save</button>
+            <button type="button" class="btn-primary" id="modalConnectBt">Save &amp; Pair Bluetooth</button>
+          </div>
+        </div>
+
+        <!-- USB Settings -->
+        <div class="tab-pane" data-pane="usb">
+          <div class="field-group">
+            <label for="usbModeSelect">USB Browser API</label>
+            <select id="usbModeSelect">
+              <option value="serial">Web Serial API (Recommended — ESP32 / Arduino)</option>
+              <option value="webusb">WebUSB API (Custom USB bulk device)</option>
+            </select>
+          </div>
+          <div class="field-group" id="usbBaudField">
+            <label for="usbBaudSelect">Baud Rate</label>
+            <select id="usbBaudSelect">
+              <option value="9600">9600</option>
+              <option value="57600">57600</option>
+              <option value="115200">115200</option>
+              <option value="230400">230400</option>
+              <option value="460800">460800</option>
+            </select>
+          </div>
+          <div class="modal-btn-row">
+            <button type="button" class="btn-secondary" data-save-bridge>Save</button>
+            <button type="button" class="btn-primary" id="modalConnectUsb">Save &amp; Connect USB</button>
+          </div>
+        </div>
+
+        <!-- Mobile Access Tab -->
+        <div class="tab-pane" data-pane="mobile">
+          <p class="pane-intro">Use this remote directly from your phone in the car to trigger <strong>USB</strong>, <strong>CarPlay</strong>, <strong>Settings</strong>, and menu navigation with one tap.</p>
+          <div class="guide-grid">
+            <div class="guide-card">
+              <h3>Current Web App URL</h3>
+              <div class="copy-url-row">
+                <input type="text" id="shareUrlInput" readonly />
+                <button type="button" class="btn-secondary" id="copyShareUrlBtn">Copy</button>
+              </div>
+              <p class="small" style="margin-top:6px;">If this says <code>localhost</code>, replace it with your computer's local Wi-Fi IP (e.g. <code>http://192.168.1.10:8081</code>) to open from a phone on the same Wi-Fi, or host the files on your ESP32 / HTTPS server.</p>
+            </div>
+            <div class="guide-card">
+              <h3>Install as a Mobile Remote App</h3>
+              <p><strong>iPhone (Safari):</strong> Open the URL → Tap Share → <em>Add to Home Screen</em>.<br /><strong>Android (Chrome):</strong> Open the URL → Menu (⋮) → <em>Add to Home screen / Install app</em>.</p>
+            </div>
+            <div class="guide-card">
+              <h3>Best Transport for Mobile</h3>
+              <p><strong>Wi-Fi (WebSocket / HTTP)</strong> is recommended on phones — it works in both Safari and Chrome even over plain <code>http://</code>. Web Bluetooth requires Chrome/Edge/Bluefy over <code>https://</code>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hardware Guide -->
+        <div class="tab-pane" data-pane="guide">
+          <div class="guide-grid">
+            <div class="guide-card">
+              <h3>Why a Bridge Adapter Is Needed</h3>
+              <p>A stock VW RCD 340 / 340 Plus does <strong>not</strong> accept remote button commands directly over phone Bluetooth audio, built-in Wi-Fi, or the front USB port. To physically trigger dead buttons (<strong>USB</strong>, <strong>CarPlay</strong>, <strong>Settings</strong>) from your phone, pair this app with an <strong>ESP32 + CAN transceiver</strong> (or relay/touch-controller bridge) wired to the stereo.</p>
+            </div>
+            <div class="guide-card">
+              <h3>Commands Sent for Your Broken Buttons</h3>
+              <pre><code>USB:      {"v":1,"cmd":"SOURCE_SELECT","source":"USB","macro":"media_to_usb"}
+CarPlay:  {"v":1,"cmd":"APP_CONNECT","mode":"carplay"}
+Android:  {"v":1,"cmd":"APP_CONNECT","mode":"aauto"}
+Settings: {"v":1,"cmd":"OPEN_VIEW","view":"SETUP"}
+OK/Back:  {"v":1,"cmd":"OK_PRESS"} / {"v":1,"cmd":"NAV_BACK"}
+Menu:     {"v":1,"cmd":"MENU_UP"} / {"v":1,"cmd":"MENU_DOWN"}</code></pre>
+            </div>
+            <div class="guide-card">
+              <h3>MEDIA → USB Fallback Macro</h3>
+              <p>Since your physical <strong>MEDIA</strong> button still works, the <strong>MEDIA→USB</strong> button sends <code>OPEN_VIEW: MEDIA</code> followed 450 ms later by <code>SOURCE_SELECT: USB</code> so bridge firmware can automate switching into USB.</p>
+            </div>
+            <div class="guide-card">
+              <h3>1. Bluetooth / 2. Wi-Fi / 3. USB Cable</h3>
+              <p><strong>Wi-Fi:</strong> Connect phone to ESP32 AP (<code>ws://192.168.4.1:81</code> or HTTP POST).<br /><strong>BLE:</strong> Nordic UART, HM-10 (<code>0xFFE0</code>), Generic (<code>0xFFF0</code>), or custom UUID.<br /><strong>USB Serial:</strong> Chrome/Edge desktop or Android USB OTG at <code>115200</code> baud.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
