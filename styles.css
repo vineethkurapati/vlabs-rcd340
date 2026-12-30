@@ -1821,9 +1821,31 @@ button {
 }
 
 .app-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
   text-align: center;
   font-size: 0.72rem;
   color: var(--muted);
+}
+
+.footer-attribution {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.keyboard-shortcuts {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.025);
+  padding: 8px 12px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.8;
 }
 
 kbd {
